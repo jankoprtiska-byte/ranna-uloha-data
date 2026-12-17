@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-17T04:11:35.146Z",
-  "generated_at_local": "17.12.2026 05:11:35",
+  "generated_at_utc": "2026-12-17T04:16:35.171Z",
+  "generated_at_local": "17.12.2026 05:16:35",
   "timezone": "Europe/Bratislava",
   "freshness_limit_minutes": 30,
   "overnight_period": {
     "start": "16.12.2026 18:00:00",
-    "end": "17.12.2026 05:11:35",
+    "end": "17.12.2026 05:16:35",
     "description": "Predchádzajúci deň 18:00 – aktuálny deň 06:00"
   },
   "warnings": [],
@@ -15,7 +15,7 @@
       "source_id": "air_quality",
       "source_name": "Senzor doma",
       "ok": true,
-      "row_count": 43011,
+      "row_count": 43013,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -26,87 +26,87 @@
         "Tlak"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-17T04:10:47.000Z",
-        "measurement_time_local": "17.12.2026 05:10:47",
+        "measurement_time_utc": "2026-12-17T04:15:55.000Z",
+        "measurement_time_local": "17.12.2026 05:15:55",
         "age_minutes": 1,
         "fresh": true,
         "values": {
-          "PM2.5": 23.52,
-          "PM10": 44.38,
+          "PM2.5": 17.35,
+          "PM10": 30.42,
           "Teplota": -2.05,
-          "Vlhkosť": 91.57,
-          "Tlak": 98008.5
+          "Vlhkosť": 91.7,
+          "Tlak": 98003.22
         }
       },
       "overnight": {
         "period_start": "16.12.2026 18:00:00",
-        "period_end": "17.12.2026 05:11:35",
-        "record_count": 261,
+        "period_end": "17.12.2026 05:16:35",
+        "record_count": 263,
         "stats": {
           "PM2.5": {
-            "count": 257,
-            "average": 26.49,
-            "min": 18,
+            "count": 259,
+            "average": 26.44,
+            "min": 17.35,
             "max": 34.17
           },
           "PM10": {
-            "count": 257,
-            "average": 47.81,
+            "count": 259,
+            "average": 47.74,
             "min": 29.38,
             "max": 65.57
           },
           "Teplota": {
-            "count": 261,
-            "average": -0.6,
+            "count": 263,
+            "average": -0.61,
             "min": -2.14,
             "max": 1.39
           },
           "Vlhkosť": {
-            "count": 261,
-            "average": 89.99,
+            "count": 263,
+            "average": 90,
             "min": 86.66,
             "max": 91.96
           },
           "Tlak": {
-            "count": 261,
-            "average": 98197.95,
-            "min": 98008.5,
+            "count": 263,
+            "average": 98196.49,
+            "min": 98003.22,
             "max": 98365.25
           }
         },
         "trend": {
           "PM2.5": {
-            "first_half_average": 26.42,
-            "second_half_average": 26.55,
-            "difference": 0.13,
-            "percent_change": 0.5,
+            "first_half_average": 26.45,
+            "second_half_average": 26.43,
+            "difference": -0.02,
+            "percent_change": -0.1,
             "direction": "stabilný"
           },
           "PM10": {
-            "first_half_average": 46.05,
-            "second_half_average": 49.56,
-            "difference": 3.52,
-            "percent_change": 7.6,
+            "first_half_average": 46.1,
+            "second_half_average": 49.37,
+            "difference": 3.28,
+            "percent_change": 7.1,
             "direction": "rastúci"
           },
           "Teplota": {
             "first_half_average": 0.33,
-            "second_half_average": -1.53,
-            "difference": -1.86,
-            "percent_change": -557.5,
+            "second_half_average": -1.54,
+            "difference": -1.87,
+            "percent_change": -571,
             "direction": "klesajúci"
           },
           "Vlhkosť": {
             "first_half_average": 89.36,
-            "second_half_average": 90.62,
-            "difference": 1.26,
+            "second_half_average": 90.64,
+            "difference": 1.27,
             "percent_change": 1.4,
             "direction": "stabilný"
           },
           "Tlak": {
-            "first_half_average": 98292.77,
-            "second_half_average": 98103.86,
-            "difference": -188.91,
+            "first_half_average": 98292.33,
+            "second_half_average": 98101.37,
+            "difference": -190.96,
             "percent_change": -0.2,
             "direction": "stabilný"
           }
@@ -117,7 +117,7 @@
       "source_id": "air_quality1",
       "source_name": "Senzor na hlavnej ceste",
       "ok": true,
-      "row_count": 22184,
+      "row_count": 22185,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -126,35 +126,35 @@
         "Vlhkosť"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-17T04:10:34.000Z",
-        "measurement_time_local": "17.12.2026 05:10:34",
+        "measurement_time_utc": "2026-12-17T04:15:34.000Z",
+        "measurement_time_local": "17.12.2026 05:15:34",
         "age_minutes": 1,
         "fresh": true,
         "values": {
-          "PM2.5": 42.7,
-          "PM10": 49,
+          "PM2.5": 44,
+          "PM10": 52.8,
           "Vlhkosť": 58
         }
       },
       "overnight": {
         "period_start": "16.12.2026 18:00:00",
-        "period_end": "17.12.2026 05:11:35",
-        "record_count": 135,
+        "period_end": "17.12.2026 05:16:35",
+        "record_count": 136,
         "stats": {
           "PM2.5": {
-            "count": 135,
-            "average": 55.18,
+            "count": 136,
+            "average": 55.1,
             "min": 39,
             "max": 108
           },
           "PM10": {
-            "count": 135,
-            "average": 66.92,
+            "count": 136,
+            "average": 66.82,
             "min": 42.7,
             "max": 114
           },
           "Vlhkosť": {
-            "count": 135,
+            "count": 136,
             "average": 57.95,
             "min": 56,
             "max": 59
@@ -163,23 +163,23 @@
         "trend": {
           "PM2.5": {
             "first_half_average": 57.09,
-            "second_half_average": 53.24,
-            "difference": -3.85,
-            "percent_change": -6.8,
+            "second_half_average": 53.1,
+            "difference": -3.99,
+            "percent_change": -7,
             "direction": "klesajúci"
           },
           "PM10": {
             "first_half_average": 69.6,
-            "second_half_average": 64.2,
-            "difference": -5.4,
-            "percent_change": -7.8,
+            "second_half_average": 64.03,
+            "difference": -5.56,
+            "percent_change": -8,
             "direction": "klesajúci"
           },
           "Vlhkosť": {
             "first_half_average": 58.49,
-            "second_half_average": 57.4,
-            "difference": -1.08,
-            "percent_change": -1.9,
+            "second_half_average": 57.41,
+            "difference": -1.07,
+            "percent_change": -1.8,
             "direction": "stabilný"
           }
         }
@@ -189,7 +189,7 @@
       "source_id": "weather_station",
       "source_name": "Meteostanica",
       "ok": true,
-      "row_count": 11221,
+      "row_count": 11225,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -205,16 +205,16 @@
         "Epoch"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-17T03:49:11.000Z",
-        "measurement_time_local": "17.12.2026 04:49:11",
-        "age_minutes": 22,
+        "measurement_time_utc": "2026-12-17T04:09:50.000Z",
+        "measurement_time_local": "17.12.2026 05:09:50",
+        "age_minutes": 7,
         "fresh": true,
         "values": {
           "Teplota (°C)": -2.5,
           "Vlhkosť (%)": 97,
-          "Rýchlosť vetra (km/h)": 1.9,
-          "Smer vetra (°)": 213,
-          "Náraz vetra (km/h)": 2.1,
+          "Rýchlosť vetra (km/h)": 2.2,
+          "Smer vetra (°)": 207,
+          "Náraz vetra (km/h)": 2.8,
           "Tlak (hPa)": 1019.98,
           "Intenzita zrážok (mm/h)": 0,
           "Zrážky spolu (mm)": 0,
@@ -223,59 +223,59 @@
       },
       "overnight": {
         "period_start": "16.12.2026 18:00:00",
-        "period_end": "17.12.2026 05:11:35",
-        "record_count": 117,
+        "period_end": "17.12.2026 05:16:35",
+        "record_count": 121,
         "stats": {
           "Teplota (°C)": {
-            "count": 117,
-            "average": -1.14,
+            "count": 121,
+            "average": -1.18,
             "min": -2.5,
             "max": 0.5
           },
           "Vlhkosť (%)": {
-            "count": 117,
-            "average": 96.79,
+            "count": 121,
+            "average": 96.8,
             "min": 96,
             "max": 97
           },
           "Rýchlosť vetra (km/h)": {
-            "count": 117,
-            "average": 1.43,
+            "count": 121,
+            "average": 1.45,
             "min": 0,
             "max": 3.5
           },
           "Smer vetra (°)": {
-            "count": 117,
+            "count": 121,
             "circular_mean_deg": 211,
             "note": "Orientačný kruhový priemer; pre aktuálny smer použi latest.values."
           },
           "Náraz vetra (km/h)": {
-            "count": 117,
-            "average": 1.86,
+            "count": 121,
+            "average": 1.87,
             "min": 0,
             "max": 4.4
           },
           "Tlak (hPa)": {
-            "count": 117,
-            "average": 1021.63,
+            "count": 121,
+            "average": 1021.57,
             "min": 1019.64,
             "max": 1023.03
           },
           "Intenzita zrážok (mm/h)": {
-            "count": 117,
+            "count": 121,
             "average": 0,
             "min": 0,
             "max": 0
           },
           "Zrážky spolu (mm)": {
-            "count": 117,
-            "average": 282.07,
+            "count": 121,
+            "average": 272.75,
             "min": 0,
             "max": 464.82,
             "increase": 0
           },
           "QC status": {
-            "count": 117,
+            "count": 121,
             "average": 1,
             "min": 1,
             "max": 1
@@ -284,9 +284,9 @@
         "trend": {
           "Teplota (°C)": {
             "first_half_average": -0.44,
-            "second_half_average": -2.08,
-            "difference": -1.64,
-            "percent_change": -374.7,
+            "second_half_average": -2.11,
+            "difference": -1.67,
+            "percent_change": -381.5,
             "direction": "klesajúci"
           },
           "Vlhkosť (%)": {
@@ -298,22 +298,22 @@
           },
           "Rýchlosť vetra (km/h)": {
             "first_half_average": 1.14,
-            "second_half_average": 1.82,
-            "difference": 0.69,
-            "percent_change": 60.2,
+            "second_half_average": 1.84,
+            "difference": 0.7,
+            "percent_change": 61.3,
             "direction": "rastúci"
           },
           "Náraz vetra (km/h)": {
             "first_half_average": 1.52,
             "second_half_average": 2.31,
-            "difference": 0.78,
-            "percent_change": 51.5,
+            "difference": 0.79,
+            "percent_change": 51.8,
             "direction": "rastúci"
           },
           "Tlak (hPa)": {
             "first_half_average": 1022.52,
-            "second_half_average": 1020.43,
-            "difference": -2.09,
+            "second_half_average": 1020.39,
+            "difference": -2.13,
             "percent_change": -0.2,
             "direction": "stabilný"
           },
