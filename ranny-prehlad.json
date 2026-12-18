@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-18T09:31:35.153Z",
-  "generated_at_local": "18.12.2026 10:31:35",
+  "generated_at_utc": "2026-12-18T09:36:35.150Z",
+  "generated_at_local": "18.12.2026 10:36:35",
   "timezone": "Europe/Bratislava",
   "freshness_limit_minutes": 30,
   "overnight_period": {
@@ -9,13 +9,15 @@
     "end": "18.12.2026 06:00:00",
     "description": "Predchádzajúci deň 18:00 – aktuálny deň 06:00"
   },
-  "warnings": [],
+  "warnings": [
+    "Meteostanica: posledné meranie je staré 32 min (limit 30) – neuvádzať ako aktuálny stav."
+  ],
   "sources": {
     "air_quality": {
       "source_id": "air_quality",
       "source_name": "Senzor doma",
       "ok": true,
-      "row_count": 43695,
+      "row_count": 43696,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -26,16 +28,16 @@
         "Tlak"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-18T09:30:15.000Z",
-        "measurement_time_local": "18.12.2026 10:30:15",
-        "age_minutes": 1,
+        "measurement_time_utc": "2026-12-18T09:32:45.000Z",
+        "measurement_time_local": "18.12.2026 10:32:45",
+        "age_minutes": 4,
         "fresh": true,
         "values": {
-          "PM2.5": 10.75,
-          "PM10": 15.55,
-          "Teplota": 6.34,
-          "Vlhkosť": 81.17,
-          "Tlak": 97259.56
+          "PM2.5": 8.52,
+          "PM10": 10.9,
+          "Teplota": 6.29,
+          "Vlhkosť": 81.33,
+          "Tlak": 97262.31
         }
       },
       "overnight": {
@@ -117,7 +119,7 @@
       "source_id": "air_quality1",
       "source_name": "Senzor na hlavnej ceste",
       "ok": true,
-      "row_count": 22536,
+      "row_count": 22537,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -126,13 +128,13 @@
         "Vlhkosť"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-18T09:30:15.000Z",
-        "measurement_time_local": "18.12.2026 10:30:15",
+        "measurement_time_utc": "2026-12-18T09:35:15.000Z",
+        "measurement_time_local": "18.12.2026 10:35:15",
         "age_minutes": 1,
         "fresh": true,
         "values": {
-          "PM2.5": 24.8,
-          "PM10": 24.8,
+          "PM2.5": 27.7,
+          "PM10": 28.3,
           "Vlhkosť": 59
         }
       },
@@ -207,8 +209,8 @@
       "latest": {
         "measurement_time_utc": "2026-12-18T09:04:12.000Z",
         "measurement_time_local": "18.12.2026 10:04:12",
-        "age_minutes": 27,
-        "fresh": true,
+        "age_minutes": 32,
+        "fresh": false,
         "values": {
           "Teplota (°C)": 6.9,
           "Vlhkosť (%)": 83,
