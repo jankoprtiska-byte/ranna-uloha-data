@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-18T18:26:35.065Z",
-  "generated_at_local": "18.12.2026 19:26:35",
+  "generated_at_utc": "2026-12-18T18:31:34.872Z",
+  "generated_at_local": "18.12.2026 19:31:34",
   "timezone": "Europe/Bratislava",
   "freshness_limit_minutes": 30,
   "overnight_period": {
@@ -9,7 +9,9 @@
     "end": "18.12.2026 06:00:00",
     "description": "Predchádzajúci deň 18:00 – aktuálny deň 06:00"
   },
-  "warnings": [],
+  "warnings": [
+    "Meteostanica: posledné meranie je staré 33 min (limit 30) – neuvádzať ako aktuálny stav."
+  ],
   "sources": {
     "air_quality": {
       "source_id": "air_quality",
@@ -28,7 +30,7 @@
       "latest": {
         "measurement_time_utc": "2026-12-18T18:25:35.000Z",
         "measurement_time_local": "18.12.2026 19:25:35",
-        "age_minutes": 1,
+        "age_minutes": 6,
         "fresh": true,
         "values": {
           "PM2.5": 6.93,
@@ -117,7 +119,7 @@
       "source_id": "air_quality1",
       "source_name": "Senzor na hlavnej ceste",
       "ok": true,
-      "row_count": 22643,
+      "row_count": 22644,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -126,14 +128,14 @@
         "Vlhkosť"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-18T18:25:26.000Z",
-        "measurement_time_local": "18.12.2026 19:25:26",
+        "measurement_time_utc": "2026-12-18T18:30:27.000Z",
+        "measurement_time_local": "18.12.2026 19:30:27",
         "age_minutes": 1,
         "fresh": true,
         "values": {
-          "PM2.5": 18.8,
+          "PM2.5": 19.5,
           "PM10": 19.5,
-          "Vlhkosť": 53
+          "Vlhkosť": 52
         }
       },
       "overnight": {
@@ -207,8 +209,8 @@
       "latest": {
         "measurement_time_utc": "2026-12-18T17:58:37.000Z",
         "measurement_time_local": "18.12.2026 18:58:37",
-        "age_minutes": 28,
-        "fresh": true,
+        "age_minutes": 33,
+        "fresh": false,
         "values": {
           "Teplota (°C)": 9.3,
           "Vlhkosť (%)": 70,
