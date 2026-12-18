@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-18T20:36:35.335Z",
-  "generated_at_local": "18.12.2026 21:36:35",
+  "generated_at_utc": "2026-12-18T20:41:36.041Z",
+  "generated_at_local": "18.12.2026 21:41:36",
   "timezone": "Europe/Bratislava",
   "freshness_limit_minutes": 30,
   "overnight_period": {
@@ -10,14 +10,14 @@
     "description": "Predchádzajúci deň 18:00 – aktuálny deň 06:00"
   },
   "warnings": [
-    "Meteostanica: posledné meranie je staré 117 min (limit 30) – neuvádzať ako aktuálny stav."
+    "Meteostanica: posledné meranie je staré 72 min (limit 30) – neuvádzať ako aktuálny stav."
   ],
   "sources": {
     "air_quality": {
       "source_id": "air_quality",
       "source_name": "Senzor doma",
       "ok": true,
-      "row_count": 43953,
+      "row_count": 43955,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -28,16 +28,16 @@
         "Tlak"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-18T20:34:12.000Z",
-        "measurement_time_local": "18.12.2026 21:34:12",
+        "measurement_time_utc": "2026-12-18T20:39:20.000Z",
+        "measurement_time_local": "18.12.2026 21:39:20",
         "age_minutes": 2,
         "fresh": true,
         "values": {
-          "PM2.5": 7.38,
-          "PM10": 12.25,
-          "Teplota": 9.41,
-          "Vlhkosť": 67.64,
-          "Tlak": 96752.5
+          "PM2.5": 8.02,
+          "PM10": 10.52,
+          "Teplota": 9.36,
+          "Vlhkosť": 66.99,
+          "Tlak": 96741.06
         }
       },
       "overnight": {
@@ -130,7 +130,7 @@
       "latest": {
         "measurement_time_utc": "2026-12-18T20:35:33.000Z",
         "measurement_time_local": "18.12.2026 21:35:33",
-        "age_minutes": 1,
+        "age_minutes": 6,
         "fresh": true,
         "values": {
           "PM2.5": 26.2,
@@ -191,7 +191,7 @@
       "source_id": "weather_station",
       "source_name": "Meteostanica",
       "ok": true,
-      "row_count": 11685,
+      "row_count": 11695,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -207,16 +207,16 @@
         "Epoch"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-18T18:39:47.000Z",
-        "measurement_time_local": "18.12.2026 19:39:47",
-        "age_minutes": 117,
+        "measurement_time_utc": "2026-12-18T19:29:37.000Z",
+        "measurement_time_local": "18.12.2026 20:29:37",
+        "age_minutes": 72,
         "fresh": false,
         "values": {
           "Teplota (°C)": 9.9,
           "Vlhkosť (%)": 68.8,
-          "Rýchlosť vetra (km/h)": 7,
-          "Smer vetra (°)": 198,
-          "Náraz vetra (km/h)": 8,
+          "Rýchlosť vetra (km/h)": 9.1,
+          "Smer vetra (°)": 211,
+          "Náraz vetra (km/h)": 10.5,
           "Tlak (hPa)": 1007.79,
           "Intenzita zrážok (mm/h)": 0,
           "Zrážky spolu (mm)": 0,
