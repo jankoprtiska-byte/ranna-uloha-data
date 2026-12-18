@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-18T20:26:35.078Z",
-  "generated_at_local": "18.12.2026 21:26:35",
+  "generated_at_utc": "2026-12-18T20:31:34.852Z",
+  "generated_at_local": "18.12.2026 21:31:34",
   "timezone": "Europe/Bratislava",
   "freshness_limit_minutes": 30,
   "overnight_period": {
@@ -10,14 +10,14 @@
     "description": "Predchádzajúci deň 18:00 – aktuálny deň 06:00"
   },
   "warnings": [
-    "Meteostanica: posledné meranie je staré 107 min (limit 30) – neuvádzať ako aktuálny stav."
+    "Meteostanica: posledné meranie je staré 112 min (limit 30) – neuvádzať ako aktuálny stav."
   ],
   "sources": {
     "air_quality": {
       "source_id": "air_quality",
       "source_name": "Senzor doma",
       "ok": true,
-      "row_count": 43950,
+      "row_count": 43952,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -28,16 +28,16 @@
         "Tlak"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-18T20:26:25.000Z",
-        "measurement_time_local": "18.12.2026 21:26:25",
+        "measurement_time_utc": "2026-12-18T20:31:34.000Z",
+        "measurement_time_local": "18.12.2026 21:31:34",
         "age_minutes": 0,
         "fresh": true,
         "values": {
-          "PM2.5": 7.9,
-          "PM10": 19.77,
-          "Teplota": 9.5,
-          "Vlhkosť": 67.51,
-          "Tlak": 96774.03
+          "PM2.5": 7.15,
+          "PM10": 9.77,
+          "Teplota": 9.48,
+          "Vlhkosť": 67.3,
+          "Tlak": 96754.72
         }
       },
       "overnight": {
@@ -130,7 +130,7 @@
       "latest": {
         "measurement_time_utc": "2026-12-18T20:25:33.000Z",
         "measurement_time_local": "18.12.2026 21:25:33",
-        "age_minutes": 1,
+        "age_minutes": 6,
         "fresh": true,
         "values": {
           "PM2.5": 25.3,
@@ -209,7 +209,7 @@
       "latest": {
         "measurement_time_utc": "2026-12-18T18:39:47.000Z",
         "measurement_time_local": "18.12.2026 19:39:47",
-        "age_minutes": 107,
+        "age_minutes": 112,
         "fresh": false,
         "values": {
           "Teplota (°C)": 9.9,
