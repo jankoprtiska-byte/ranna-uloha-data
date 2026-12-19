@@ -115,18 +115,24 @@ const i=Math.round((((n%360)+360)%360)/22.5)%16;
 return tile('🧭 Smer vetra',DIRS[i]+' · '+fmt(n,0)+'° <span class="wd" style="transform:rotate('+n+'deg)" title="Šípka ukazuje, kam vietor fúka">↓</span>',DIRN[i]);
 }
 const kf=(o,re,ex)=>Object.keys(o||{}).find(k=>re.test(k)&&k!==ex);
-function weatherCard(w){
+function weatherCard(w, rainSource){
 const l=w?.latest,v=l?.values||{};
 if(!l)return '<article class="card wide"><h3>Meteostanica</h3><div class="muted">Údaje nie sú dostupné.</div></article>';
-const ki=kf(v,/intenzit|rate/i),kt=kf(v,/zr[aá]ž|rain|precip/i,ki),ri=Number(v[ki]),ni=w?.overnight?.stats?.[ki];
+
+// Teplota, vlhkosť a vietor zostávajú zo stanice CLL.
+const rainOk=rainSource?.ok===true&&rainSource?.latest?.fresh===true;
+const rv=rainOk?rainSource.latest.values||{}:{};
+const rainLatest=rainOk?rainSource.latest:null;
+const ki=kf(rv,/intenzit|rate/i),kt=kf(rv,/zr[aá]ž|rain|precip/i,ki);
+const ri=ki?Number(rv[ki]):NaN,ni=ki?rainSource?.overnight?.stats?.[ki]:null;
 const nm=Number(ni?.max??ni?.maximum),na=Number(ni?.average??ni?.avg);
-return '<article class="card wide wx"><div><h3>Meteostanica</h3><div class="metric">'+fmt(v['Teplota (°C)'],1)+' °C</div><div class="muted">Meranie: '+esc(l.measurement_time_local||'bez údaja')+' · vek '+(l.age_minutes??'—')+' min</div></div><div class="tiles">'+
+return '<article class="card wide wx"><div><h3>Meteostanica</h3><div class="metric">'+fmt(v['Teplota (°C)'],1)+' °C</div><div class="muted">Meranie CLL: '+esc(l.measurement_time_local||'bez údaja')+' · vek '+(l.age_minutes??'—')+' min</div></div><div class="tiles">'+
 tile('💧 Vlhkosť',fmt(v['Vlhkosť (%)'],0)+' %')+
 tile('💨 Vietor',fmt(v['Rýchlosť vetra (km/h)'],1)+' km/h','nárazy '+fmt(v['Náraz vetra (km/h)'],1)+' km/h')+
 dirTile(l,v)+
-(ki?tile('🌧️ Intenzita zrážok',fmt(ri,2)+' mm/h',Number.isFinite(ri)?(ri>0?'Prší':'Práve neprší'):''):'')+
-(kt?tile('☔ Zrážky spolu',fmt(v[kt],2)+' mm'):'')+
-'</div>'+(Number.isFinite(nm)?'<div class="muted wx-n">Cez noc: intenzita zrážok v priemere '+fmt(na,2)+' mm/h, najviac '+fmt(nm,2)+' mm/h.</div>':'')+'</article>';
+(rainOk&&ki?tile('🌧️ Intenzita zrážok',fmt(ri,2)+' mm/h','Lučanská · vek '+(rainLatest.age_minutes??'—')+' min'+(Number.isFinite(ri)?(ri>0?' · Prší':' · Práve neprší'):'') ):'')+
+(rainOk&&kt?tile('☔ Zrážky spolu',fmt(rv[kt],2)+' mm','Lučanská'):'')+
+'</div>'+(rainOk&&Number.isFinite(nm)?'<div class="muted wx-n">Cez noc – Lučanská: intenzita zrážok v priemere '+fmt(na,2)+' mm/h, najviac '+fmt(nm,2)+' mm/h.</div>':'')+'</article>';
 }
 function ventilation(home){
 const l=home?.latest,v=l?.values?.['PM2.5'],T='<h3>Aktuálne podmienky na vetranie</h3>';
@@ -138,7 +144,7 @@ async function load(){
 try{
 const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
 const d=await r.json();$('updated').textContent='Dáta aktualizované: '+(d.generated_at_local||'čas nie je uvedený');
-const s=d.sources||{};$('cards').innerHTML=sensorCard(s.air_quality)+sensorCard(s.air_quality1)+weatherCard(s.weather_station)+ventilation(s.air_quality);
+const s=d.sources||{};$('cards').innerHTML=sensorCard(s.air_quality)+sensorCard(s.air_quality1)+weatherCard(s.weather_station,s.precipitation_station)+ventilation(s.air_quality);
 if(d.warnings?.length)$('cards').insertAdjacentHTML('beforeend','<article class="card wide note"><h3>⚠️ Upozornenia k dátam</h3><ul>'+d.warnings.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></article>');
 }catch(e){$('updated').textContent='Údaje sa nepodarilo načítať';$('cards').innerHTML='<div class="notice wide">Momentálne sa nepodarilo načítať aktuálne údaje zo zdroja. Skús obnoviť stránku neskôr.</div>';}
 }
