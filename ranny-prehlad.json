@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-21T15:41:35.465Z",
-  "generated_at_local": "21.12.2026 16:41:35",
+  "generated_at_utc": "2026-12-21T15:51:34.865Z",
+  "generated_at_local": "21.12.2026 16:51:34",
   "timezone": "Europe/Bratislava",
   "freshness_limit_minutes": 30,
   "overnight_period": {
@@ -15,7 +15,7 @@
       "source_id": "air_quality",
       "source_name": "Senzor doma",
       "ok": true,
-      "row_count": 45515,
+      "row_count": 45519,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -26,16 +26,16 @@
         "Tlak"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-21T15:40:07.000Z",
-        "measurement_time_local": "21.12.2026 16:40:07",
+        "measurement_time_utc": "2026-12-21T15:50:23.000Z",
+        "measurement_time_local": "21.12.2026 16:50:23",
         "age_minutes": 1,
         "fresh": true,
         "values": {
-          "PM2.5": 5.13,
-          "PM10": 7.4,
-          "Teplota": 8.91,
-          "Vlhkosť": 87.27,
-          "Tlak": 96420.34
+          "PM2.5": 5.18,
+          "PM10": 6.4,
+          "Teplota": 8.84,
+          "Vlhkosť": 88.24,
+          "Tlak": 96428.91
         }
       },
       "overnight": {
@@ -117,7 +117,7 @@
       "source_id": "air_quality1",
       "source_name": "Senzor na hlavnej ceste",
       "ok": true,
-      "row_count": 23472,
+      "row_count": 23473,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -126,13 +126,13 @@
         "Vlhkosť"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-21T15:40:14.000Z",
-        "measurement_time_local": "21.12.2026 16:40:14",
-        "age_minutes": 1,
+        "measurement_time_utc": "2026-12-21T15:45:14.000Z",
+        "measurement_time_local": "21.12.2026 16:45:14",
+        "age_minutes": 6,
         "fresh": true,
         "values": {
-          "PM2.5": 14,
-          "PM10": 14,
+          "PM2.5": 18,
+          "PM10": 19,
           "Vlhkosť": 61
         }
       },
@@ -207,7 +207,7 @@
       "latest": {
         "measurement_time_utc": "2026-12-21T15:23:58.000Z",
         "measurement_time_local": "21.12.2026 16:23:58",
-        "age_minutes": 18,
+        "age_minutes": 28,
         "fresh": true,
         "values": {
           "Teplota (°C)": 8.2,
@@ -217,8 +217,8 @@
           "Náraz vetra (km/h)": 0,
           "Tlak (hPa)": 1003.73,
           "QC status": 1,
-          "Intenzita zrážok (mm/h)": 0,
-          "Zrážky spolu (mm)": 11.18
+          "Intenzita zrážok (mm/h)": 0.25,
+          "Zrážky spolu (mm)": 11.43
         }
       },
       "overnight": {
@@ -337,9 +337,9 @@
         "ok": true,
         "source_id": "precipitation_station",
         "source_name": "Meteostanica Lučanská – zrážky",
-        "measurement_time_utc": "2026-12-21T15:24:55.000Z",
-        "measurement_time_local": "21.12.2026 16:24:55",
-        "age_minutes": 17,
+        "measurement_time_utc": "2026-12-21T15:39:55.000Z",
+        "measurement_time_local": "21.12.2026 16:39:55",
+        "age_minutes": 12,
         "fresh": true
       }
     },
@@ -347,7 +347,7 @@
       "source_id": "precipitation_station",
       "source_name": "Meteostanica Lučanská – zrážky",
       "ok": true,
-      "row_count": 8787,
+      "row_count": 8790,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -363,9 +363,9 @@
         "Epoch"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-21T15:24:55.000Z",
-        "measurement_time_local": "21.12.2026 16:24:55",
-        "age_minutes": 17,
+        "measurement_time_utc": "2026-12-21T15:39:55.000Z",
+        "measurement_time_local": "21.12.2026 16:39:55",
+        "age_minutes": 12,
         "fresh": true,
         "values": {
           "Teplota (°C)": 7.7,
@@ -374,8 +374,8 @@
           "Smer vetra (°)": 36,
           "Náraz vetra (km/h)": 0,
           "Tlak (hPa)": 1006.77,
-          "Intenzita zrážok (mm/h)": 0,
-          "Zrážky spolu (mm)": 11.18,
+          "Intenzita zrážok (mm/h)": 0.25,
+          "Zrážky spolu (mm)": 11.43,
           "QC status": 1
         }
       },
