@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-23T18:36:34.825Z",
-  "generated_at_local": "23.12.2026 19:36:34",
+  "generated_at_utc": "2026-12-23T18:41:34.928Z",
+  "generated_at_local": "23.12.2026 19:41:34",
   "timezone": "Europe/Bratislava",
   "freshness_limit_minutes": 30,
   "overnight_period": {
@@ -15,7 +15,7 @@
       "source_id": "air_quality",
       "source_name": "Senzor doma",
       "ok": true,
-      "row_count": 46701,
+      "row_count": 46704,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -26,16 +26,16 @@
         "Tlak"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-23T18:31:24.000Z",
-        "measurement_time_local": "23.12.2026 19:31:24",
-        "age_minutes": 5,
+        "measurement_time_utc": "2026-12-23T18:39:02.000Z",
+        "measurement_time_local": "23.12.2026 19:39:02",
+        "age_minutes": 3,
         "fresh": true,
         "values": {
-          "PM2.5": 8.1,
-          "PM10": 10.18,
-          "Teplota": 4.45,
-          "Vlhkosť": 86.78,
-          "Tlak": 97857.78
+          "PM2.5": 8.02,
+          "PM10": 9.75,
+          "Teplota": 4.42,
+          "Vlhkosť": 85.35,
+          "Tlak": 97863.66
         }
       },
       "overnight": {
@@ -117,7 +117,7 @@
       "source_id": "air_quality1",
       "source_name": "Senzor na hlavnej ceste",
       "ok": true,
-      "row_count": 24082,
+      "row_count": 24083,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -126,13 +126,13 @@
         "Vlhkosť"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-23T18:35:29.000Z",
-        "measurement_time_local": "23.12.2026 19:35:29",
+        "measurement_time_utc": "2026-12-23T18:40:30.000Z",
+        "measurement_time_local": "23.12.2026 19:40:30",
         "age_minutes": 1,
         "fresh": true,
         "values": {
-          "PM2.5": 24.5,
-          "PM10": 24.5,
+          "PM2.5": 17,
+          "PM10": 18.2,
           "Vlhkosť": 59
         }
       },
@@ -189,7 +189,7 @@
       "source_id": "weather_station",
       "source_name": "Meteostanica",
       "ok": true,
-      "row_count": 13109,
+      "row_count": 13113,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -205,17 +205,17 @@
         "Epoch"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-23T18:14:07.000Z",
-        "measurement_time_local": "23.12.2026 19:14:07",
-        "age_minutes": 22,
+        "measurement_time_utc": "2026-12-23T18:34:42.000Z",
+        "measurement_time_local": "23.12.2026 19:34:42",
+        "age_minutes": 7,
         "fresh": true,
         "values": {
           "Teplota (°C)": 3.7,
           "Vlhkosť (%)": 96,
           "Rýchlosť vetra (km/h)": 0,
-          "Smer vetra (°)": 214,
+          "Smer vetra (°)": 225,
           "Náraz vetra (km/h)": 0,
-          "Tlak (hPa)": 1018.29,
+          "Tlak (hPa)": 1017.95,
           "QC status": 1,
           "Intenzita zrážok (mm/h)": 0,
           "Zrážky spolu (mm)": 1.02
@@ -337,9 +337,9 @@
         "ok": true,
         "source_id": "precipitation_station",
         "source_name": "Meteostanica Lučanská – zrážky",
-        "measurement_time_utc": "2026-12-23T18:24:54.000Z",
-        "measurement_time_local": "23.12.2026 19:24:54",
-        "age_minutes": 12,
+        "measurement_time_utc": "2026-12-23T18:34:54.000Z",
+        "measurement_time_local": "23.12.2026 19:34:54",
+        "age_minutes": 7,
         "fresh": true
       }
     },
@@ -347,7 +347,7 @@
       "source_id": "precipitation_station",
       "source_name": "Meteostanica Lučanská – zrážky",
       "ok": true,
-      "row_count": 9393,
+      "row_count": 9395,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -363,16 +363,16 @@
         "Epoch"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-23T18:24:54.000Z",
-        "measurement_time_local": "23.12.2026 19:24:54",
-        "age_minutes": 12,
+        "measurement_time_utc": "2026-12-23T18:34:54.000Z",
+        "measurement_time_local": "23.12.2026 19:34:54",
+        "age_minutes": 7,
         "fresh": true,
         "values": {
           "Teplota (°C)": 3.6,
           "Vlhkosť (%)": 99,
-          "Rýchlosť vetra (km/h)": 0.6,
-          "Smer vetra (°)": 276,
-          "Náraz vetra (km/h)": 0.6,
+          "Rýchlosť vetra (km/h)": 0.2,
+          "Smer vetra (°)": 275,
+          "Náraz vetra (km/h)": 0.2,
           "Tlak (hPa)": 1021,
           "Intenzita zrážok (mm/h)": 0,
           "Zrážky spolu (mm)": 1.02,
