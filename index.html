@@ -105,8 +105,8 @@ code{background:#eef3f1;border-radius:5px;padding:1px 5px;font-size:.88em}
 </main>
 <footer><div class="wrap">Ranný prehľad pre Lietavskú Lúčku · Automaticky aktualizované z dostupných dát</div></footer>
 <script>
-const DATA_URL='https://raw.githubusercontent.com/jankoprtiska-byte/ranna-uloha-data/main/ranny-prehlad.json';
-const REPORT_URL='https://raw.githubusercontent.com/jankoprtiska-byte/ranna-uloha-data/main/ranny-prehlad-text.json';
+const DATA_URL='./ranny-prehlad.json';
+const REPORT_URL='./ranny-prehlad-text.json';
 const $=id=>document.getElementById(id);
 const fmt=(v,d=1)=>Number.isFinite(Number(v))?Number(v).toLocaleString('sk-SK',{maximumFractionDigits:d}):'—';
 function pmState(v){if(v<=15)return ['Dobrá','good','Môžeš bez obáv vyvetrať.'];if(v<=25)return ['Zhoršená','warn','Ak potrebuješ, vyvetraj krátko; ak môžeš, počkaj na lepšie hodnoty.'];return ['Veľmi zlá','bad','Teraz radšej nevetráj, ak to nie je nevyhnutné; počkaj na pokles hodnôt.'];}
@@ -188,11 +188,11 @@ const n=Math.max(...R.map(r=>r.length));
 return '<div class="tw'+(n<3?' k':'')+'"><table style="--n:'+(n-1)+'">'+(head?'<thead><tr>'+head.map((x,j)=>'<th class="'+(al[j]||'l')+'">'+inl(x)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+B.map(r=>'<tr>'+r.map((x,j)=>'<td class="'+(al[j]||'l')+'"'+(head&&j?' data-l="'+esc(head[j])+'"':'')+'>'+inl(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
 function renderReport(txt){
-let source=String(txt).replace(/\\r/g,'');
+let source=String(txt).replace(/\r/g,'');
 /* E-mailové <details> bloky prevedieme na samostatné sekcie; nikdy ich nevypisujeme ako text. */
-source=source.replace(/<details>\\s*<summary>([\\s\\S]*?)<\\/summary>/gi,(_,title)=>'\\n## '+title.trim()+'\\n');
-source=source.replace(/<\\/details>/gi,'\\n');
-let L=source.split('\\n').map(x=>x.trim()),k=-1;
+source=source.replace(/<details>\s*<summary>([\s\S]*?)<\/summary>/gi,(_,title)=>'\n## '+title.trim()+'\n');
+source=source.replace(/<\/details>/gi,'\n');
+let L=source.split('\n').map(x=>x.trim()),k=-1;
 L.forEach((s,i)=>{if(/^-{3,}$/.test(s))k=i;});if(k>-1&&L.length-k<8)L=L.slice(0,k);
 let reportTitle='',lead=[],secs=[],cur=null,para=[],tbl=[],list=false,sub=false,grid=false,sourceSub=false;
 const add=h=>{if(cur)cur.h+=h;};
@@ -201,21 +201,21 @@ const fs=()=>{fl();if(sub){add(sourceSub?'</div></details>':'</div>');sub=false;
 const fg=()=>{fs();if(grid){add('</div>');grid=false;}};
 const ft=()=>{if(tbl.length){add(tableHTML(tbl));tbl=[];}};
 const fp=()=>{if(!para.length)return;const t=para.join(' ');para=[];
-if(/^\\*\\*(Oficiálne výstrahy|Upozornenie|Pozor|Varovanie)/i.test(t)){fg();add('<div class="call">'+inl(t)+'</div>');}else add('<p>'+inl(t)+'</p>');};
+if(/^\*\*(Oficiálne výstrahy|Upozornenie|Pozor|Varovanie)/i.test(t)){fg();add('<div class="call">'+inl(t)+'</div>');}else add('<p>'+inl(t)+'</p>');};
 L.forEach(s=>{
 let m;
-if(/^\\|.*\\|$/.test(s)){fp();fl();tbl.push(s);return;}
+if(/^\|.*\|$/.test(s)){fp();fl();tbl.push(s);return;}
 ft();
 if(!s||/^-{3,}$/.test(s)){fp();fl();return;}
-if(m=s.match(/^#\\s+(.+)$/)){if(!reportTitle)reportTitle=m[1].replace(/\\*\\*/g,'');return;}
-if(m=s.match(/^##\\s+(.+)$/)){fp();fg();const t=m[1].replace(/^\\d+[.)]\\s*/,'').replace(/\\*\\*/g,'');cur={t,ic:pick(ICONS,t,'📋'),tone:pick(TONE,t,''),shut:/zdroj|čerstv|spoľahliv|diagnostik|overenie json/i.test(t),h:''};secs.push(cur);return;}
-if(m=s.match(/^###\\s+(.+)$/)){
+if(m=s.match(/^#\s+(.+)$/)){if(!reportTitle)reportTitle=m[1].replace(/\*\*/g,'');return;}
+if(m=s.match(/^##\s+(.+)$/)){fp();fg();const t=m[1].replace(/^\d+[.)]\s*/,'').replace(/\*\*/g,'');cur={t,ic:pick(ICONS,t,'📋'),tone:pick(TONE,t,''),shut:/zdroj|čerstv|spoľahliv|diagnostik|overenie json/i.test(t),h:''};secs.push(cur);return;}
+if(m=s.match(/^###\s+(.+)$/)){
 fp();fs();
 if(cur&&/zdroj/i.test(cur.t)){sourceSub=true;add('<details class="subsec source-group"><summary><h4>'+inl(m[1])+'</h4></summary><div class="source-body">');sub=true;return;}
 if(!grid){add('<div class="subgrid">');grid=true;}add('<div class="subsec"><h4>'+inl(m[1])+'</h4>');sub=true;return;
 }
-if(cur&&/zdroj/i.test(cur.t)&&(m=s.match(/^\\*\\*(.+?)\\*\\*$/))){fp();fs();sourceSub=true;add('<details class="subsec source-group"><summary><h4>'+inl(m[1])+'</h4></summary><div class="source-body">');sub=true;return;}
-if(m=s.match(/^[-*•]\\s+(.+)$/)){fp();if(!cur){lead.push(inl(m[1]));return;}if(!list){add('<ul>');list=true;}add(li(m[1]));return;}
+if(cur&&/zdroj/i.test(cur.t)&&(m=s.match(/^\*\*(.+?)\*\*$/))){fp();fs();sourceSub=true;add('<details class="subsec source-group"><summary><h4>'+inl(m[1])+'</h4></summary><div class="source-body">');sub=true;return;}
+if(m=s.match(/^[-*•]\s+(.+)$/)){fp();if(!cur){lead.push(inl(m[1]));return;}if(!list){add('<ul>');list=true;}add(li(m[1]));return;}
 if(!cur){if(s)lead.push(inl(s));return;}
 fl();para.push(s);
 });
