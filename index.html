@@ -74,6 +74,19 @@ code{background:#eef3f1;border-radius:5px;padding:1px 5px;font-size:.88em}
 .tw:not(.k) td[data-l]::before{content:attr(data-l);display:block;font-size:.72rem;color:var(--muted);font-weight:500}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Zdroje: samostatné rozbaľovacie skupiny v rámci vlastnej sekcie */
+.source-group{display:block;margin:0 0 9px;padding:0;box-shadow:none;background:#f6faf8}
+.source-group>summary{padding:9px 11px;gap:8px;list-style:none}
+.source-group>summary::-webkit-details-marker{display:none}
+.source-group>summary::after{content:"";flex:none;width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 3px auto}
+.source-group[open]>summary::after{transform:rotate(-135deg);margin:3px 3px 0 auto}
+.source-group h4{margin:0;font-size:.94rem}
+.source-body{padding:0 12px 8px}
+.source-body ul{margin:0 0 6px}
+.rep-head{align-items:flex-start}
+.rep-head span{line-height:1.55}
+
 </style>
 </head>
 <body>
@@ -154,10 +167,11 @@ const TONE=[[/počas|výstra|meteostan/i,'w'],[/doprav/i,'t'],[/zdroj|čerstv|sp
 const pick=(a,t,d)=>(a.find(x=>x[0].test(t))||[0,d])[1];
 function unwrap(u){try{const x=new URL(u);if(/(^|\.)google\.com$/.test(x.hostname)&&x.pathname==='/url'){const q=x.searchParams.get('q')||x.searchParams.get('url');if(q)return q;}}catch(e){}return u;}
 function inl(t){
-return t.split(/(https?:\/\/[^\s<>"]+)/).map((p,i)=>{
-if(i%2){const m=p.match(/[.,;:!?)]+$/),tail=m?m[0]:'',u=unwrap(p.slice(0,p.length-tail.length));let host=u;
-try{host=new URL(u).hostname.replace(/^www\./,'');}catch(e){}
-return /^https?:\/\//i.test(u)?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(host)+'</a>'+esc(tail):esc(p);}
+const parts=String(t).split(/(\[[^\]]+\]\(https?:\/\/[^)]+\)|https?:\/\/[^\s<>"]+)/g);
+return parts.map((p,i)=>{
+const lm=p.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+if(lm){const u=unwrap(lm[2]);return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(lm[1])+'</a>';}
+if(/^https?:\/\//i.test(p)){const m=p.match(/[.,;:!?)]+$/),tail=m?m[0]:'',u=unwrap(p.slice(0,p.length-tail.length));let host=u;try{host=new URL(u).hostname.replace(/^www\./,'');}catch(e){}return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(host)+'</a>'+esc(tail);}
 return esc(p).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
 }).join('');
 }
@@ -174,30 +188,40 @@ const n=Math.max(...R.map(r=>r.length));
 return '<div class="tw'+(n<3?' k':'')+'"><table style="--n:'+(n-1)+'">'+(head?'<thead><tr>'+head.map((x,j)=>'<th class="'+(al[j]||'l')+'">'+inl(x)+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+B.map(r=>'<tr>'+r.map((x,j)=>'<td class="'+(al[j]||'l')+'"'+(head&&j?' data-l="'+esc(head[j])+'"':'')+'>'+inl(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 }
 function renderReport(txt){
-let L=txt.replace(/\r/g,'').split('\n').map(x=>x.trim()),k=-1;
+let source=String(txt).replace(/\\r/g,'');
+/* E-mailové <details> bloky prevedieme na samostatné sekcie; nikdy ich nevypisujeme ako text. */
+source=source.replace(/<details>\\s*<summary>([\\s\\S]*?)<\\/summary>/gi,(_,title)=>'\\n## '+title.trim()+'\\n');
+source=source.replace(/<\\/details>/gi,'\\n');
+let L=source.split('\\n').map(x=>x.trim()),k=-1;
 L.forEach((s,i)=>{if(/^-{3,}$/.test(s))k=i;});if(k>-1&&L.length-k<8)L=L.slice(0,k);
-let meta='',secs=[],cur=null,para=[],tbl=[],list=false,sub=false,grid=false;
+let reportTitle='',lead=[],secs=[],cur=null,para=[],tbl=[],list=false,sub=false,grid=false,sourceSub=false;
 const add=h=>{if(cur)cur.h+=h;};
 const fl=()=>{if(list){add('</ul>');list=false;}};
-const fs=()=>{fl();if(sub){add('</div>');sub=false;}};
+const fs=()=>{fl();if(sub){add(sourceSub?'</div></details>':'</div>');sub=false;sourceSub=false;}};
 const fg=()=>{fs();if(grid){add('</div>');grid=false;}};
 const ft=()=>{if(tbl.length){add(tableHTML(tbl));tbl=[];}};
 const fp=()=>{if(!para.length)return;const t=para.join(' ');para=[];
-if(/^\*\*(Oficiálne výstrahy|Upozornenie|Pozor|Varovanie)/i.test(t)){fg();add('<div class="call">'+inl(t)+'</div>');}else add('<p>'+inl(t)+'</p>');};
-L.forEach(s=>{let m;
-if(/^\|.*\|$/.test(s)){fp();fl();tbl.push(s);return;}
+if(/^\\*\\*(Oficiálne výstrahy|Upozornenie|Pozor|Varovanie)/i.test(t)){fg();add('<div class="call">'+inl(t)+'</div>');}else add('<p>'+inl(t)+'</p>');};
+L.forEach(s=>{
+let m;
+if(/^\\|.*\\|$/.test(s)){fp();fl();tbl.push(s);return;}
 ft();
 if(!s||/^-{3,}$/.test(s)){fp();fl();return;}
-if(/^#\s/.test(s))return;
-if(m=s.match(/^##\s+(.+)$/)){fp();fg();const t=m[1].replace(/^\d+[.)]\s*/,'').replace(/\*\*/g,'');cur={t,ic:pick(ICONS,t,'📋'),tone:pick(TONE,t,''),shut:/zdroj|čerstv|spoľahliv/i.test(t),h:''};secs.push(cur);return;}
-if(m=s.match(/^###\s+(.+)$/)){fp();fs();if(!grid){add('<div class="subgrid">');grid=true;}add('<div class="subsec"><h4>'+inl(m[1])+'</h4>');sub=true;return;}
-if(m=s.match(/^[-*•]\s+(.+)$/)){fp();if(!cur)return;if(!list){add('<ul>');list=true;}add(li(m[1]));return;}
-if(!cur){if(/^\*\*.+\*\*$/.test(s))meta=s.replace(/\*\*/g,'');return;}
-fl();para.push(s);});
+if(m=s.match(/^#\\s+(.+)$/)){if(!reportTitle)reportTitle=m[1].replace(/\\*\\*/g,'');return;}
+if(m=s.match(/^##\\s+(.+)$/)){fp();fg();const t=m[1].replace(/^\\d+[.)]\\s*/,'').replace(/\\*\\*/g,'');cur={t,ic:pick(ICONS,t,'📋'),tone:pick(TONE,t,''),shut:/zdroj|čerstv|spoľahliv|diagnostik|overenie json/i.test(t),h:''};secs.push(cur);return;}
+if(m=s.match(/^###\\s+(.+)$/)){
+fp();fs();
+if(cur&&/zdroj/i.test(cur.t)){sourceSub=true;add('<details class="subsec source-group"><summary><h4>'+inl(m[1])+'</h4></summary><div class="source-body">');sub=true;return;}
+if(!grid){add('<div class="subgrid">');grid=true;}add('<div class="subsec"><h4>'+inl(m[1])+'</h4>');sub=true;return;
+}
+if(cur&&/zdroj/i.test(cur.t)&&(m=s.match(/^\\*\\*(.+?)\\*\\*$/))){fp();fs();sourceSub=true;add('<details class="subsec source-group"><summary><h4>'+inl(m[1])+'</h4></summary><div class="source-body">');sub=true;return;}
+if(m=s.match(/^[-*•]\\s+(.+)$/)){fp();if(!cur){lead.push(inl(m[1]));return;}if(!list){add('<ul>');list=true;}add(li(m[1]));return;}
+if(!cur){if(s)lead.push(inl(s));return;}
+fl();para.push(s);
+});
 fp();ft();fg();
 if(!secs.length)return '<div class="card report">'+esc(txt)+'</div>';
-const dt=meta.split(' · ');
-return '<div class="rep-head"><strong>'+esc(dt[0]||'Dnešný prehľad')+'</strong><span>'+esc(dt.slice(1).join(', '))+'</span>'+(secs.length>1?'<button class="btn" id="tgl" type="button">Zbaliť všetko</button>':'')+'</div>'+
+return '<div class="rep-head"><strong>'+esc(reportTitle||'Dnešný prehľad')+'</strong><span>'+lead.join('<br>')+'</span>'+(secs.length>1?'<button class="btn" id="tgl" type="button">Zbaliť všetko</button>':'')+'</div>'+
 secs.map(s=>'<details class="sec '+s.tone+'"'+(s.shut?'':' open')+'><summary><span class="ic">'+s.ic+'</span><h3>'+inl(s.t)+'</h3></summary><div class="body">'+s.h+'</div></details>').join('');
 }
 function wireToggle(){const b=$('tgl');if(!b)return;b.onclick=()=>{const all=[...document.querySelectorAll('.sec')],open=all.some(d=>d.open);all.forEach(d=>d.open=!open);b.textContent=open?'Rozbaliť všetko':'Zbaliť všetko';};}
