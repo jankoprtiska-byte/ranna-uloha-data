@@ -227,9 +227,18 @@ secs.map(s=>'<details class="sec '+s.tone+'"'+(s.shut?'':' open')+'><summary><sp
 function wireToggle(){const b=$('tgl');if(!b)return;b.onclick=()=>{const all=[...document.querySelectorAll('.sec')],open=all.some(d=>d.open);all.forEach(d=>d.open=!open);b.textContent=open?'Rozbaliť všetko':'Zbaliť všetko';};}
 let last='';
 async function loadReport(){
-try{const r=await fetch(REPORT_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const d=await r.json();
-if(typeof d.text!=='string'||!d.text.trim()||d.text===last)return;
-last=d.text;$('report').innerHTML=renderReport(d.text);wireToggle();}catch(e){}
+try{
+const r=await fetch(REPORT_URL+'?t='+Date.now(),{cache:'no-store'});
+if(!r.ok)throw new Error('HTTP '+r.status);
+const d=await r.json();
+if(typeof d.text!=='string'||!d.text.trim())throw new Error('Súbor neobsahuje text reportu.');
+if(d.text===last)return;
+last=d.text;
+$('report').innerHTML=renderReport(d.text);
+wireToggle();
+}catch(e){
+$('report').innerHTML='<div class="card notice">Textový ranný prehľad sa nepodarilo načítať ('+esc(e?.message||'neznáma chyba')+'). Skús obnoviť stránku.</div>';
+}
 }
 load();loadReport();setInterval(load,5*60*1000);setInterval(loadReport,5*60*1000);
 </script>
