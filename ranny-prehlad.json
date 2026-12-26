@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
-  "generated_at_utc": "2026-12-26T03:01:35.677Z",
-  "generated_at_local": "26.12.2026 04:01:35",
+  "generated_at_utc": "2026-12-26T03:06:34.992Z",
+  "generated_at_local": "26.12.2026 04:06:34",
   "timezone": "Europe/Bratislava",
   "freshness_limit_minutes": 30,
   "overnight_period": {
     "start": "25.12.2026 18:00:00",
-    "end": "26.12.2026 04:01:35",
+    "end": "26.12.2026 04:06:34",
     "description": "Predchádzajúci deň 18:00 – aktuálny deň 06:00"
   },
   "warnings": [],
@@ -28,7 +28,7 @@
       "latest": {
         "measurement_time_utc": "2026-12-26T02:59:20.000Z",
         "measurement_time_local": "26.12.2026 03:59:20",
-        "age_minutes": 2,
+        "age_minutes": 7,
         "fresh": true,
         "values": {
           "PM2.5": 15.45,
@@ -40,7 +40,7 @@
       },
       "overnight": {
         "period_start": "25.12.2026 18:00:00",
-        "period_end": "26.12.2026 04:01:35",
+        "period_end": "26.12.2026 04:06:34",
         "record_count": 234,
         "stats": {
           "PM2.5": {
@@ -77,23 +77,23 @@
         "trend": {
           "PM2.5": {
             "first_half_average": 8.12,
-            "second_half_average": 13.48,
-            "difference": 5.36,
-            "percent_change": 66,
+            "second_half_average": 13.52,
+            "difference": 5.4,
+            "percent_change": 66.6,
             "direction": "rastúci"
           },
           "PM10": {
             "first_half_average": 11.66,
-            "second_half_average": 21.14,
-            "difference": 9.48,
-            "percent_change": 81.3,
+            "second_half_average": 21.22,
+            "difference": 9.56,
+            "percent_change": 82,
             "direction": "rastúci"
           },
           "Teplota": {
-            "first_half_average": 2.67,
+            "first_half_average": 2.66,
             "second_half_average": 1.92,
             "difference": -0.75,
-            "percent_change": -28.1,
+            "percent_change": -28,
             "direction": "klesajúci"
           },
           "Vlhkosť": {
@@ -104,9 +104,9 @@
             "direction": "stabilný"
           },
           "Tlak": {
-            "first_half_average": 98507.35,
-            "second_half_average": 98699.1,
-            "difference": 191.75,
+            "first_half_average": 98508.23,
+            "second_half_average": 98699.86,
+            "difference": 191.63,
             "percent_change": 0.2,
             "direction": "stabilný"
           }
@@ -117,7 +117,7 @@
       "source_id": "air_quality1",
       "source_name": "Senzor na hlavnej ceste",
       "ok": true,
-      "row_count": 24759,
+      "row_count": 24760,
       "columns": [
         "Čas stiahnutia",
         "Čas merania",
@@ -126,35 +126,35 @@
         "Vlhkosť"
       ],
       "latest": {
-        "measurement_time_utc": "2026-12-26T03:00:50.000Z",
-        "measurement_time_local": "26.12.2026 04:00:50",
+        "measurement_time_utc": "2026-12-26T03:05:50.000Z",
+        "measurement_time_local": "26.12.2026 04:05:50",
         "age_minutes": 1,
         "fresh": true,
         "values": {
-          "PM2.5": 31.2,
-          "PM10": 32.2,
+          "PM2.5": 28.7,
+          "PM10": 28.7,
           "Vlhkosť": 59
         }
       },
       "overnight": {
         "period_start": "25.12.2026 18:00:00",
-        "period_end": "26.12.2026 04:01:35",
-        "record_count": 121,
+        "period_end": "26.12.2026 04:06:34",
+        "record_count": 122,
         "stats": {
           "PM2.5": {
-            "count": 121,
-            "average": 31.62,
+            "count": 122,
+            "average": 31.6,
             "min": 8.7,
             "max": 63.8
           },
           "PM10": {
-            "count": 121,
-            "average": 34.42,
+            "count": 122,
+            "average": 34.37,
             "min": 8.7,
             "max": 77.8
           },
           "Vlhkosť": {
-            "count": 121,
+            "count": 122,
             "average": 58.74,
             "min": 57,
             "max": 60
@@ -163,22 +163,22 @@
         "trend": {
           "PM2.5": {
             "first_half_average": 26.82,
-            "second_half_average": 36.5,
-            "difference": 9.68,
-            "percent_change": 36.1,
+            "second_half_average": 36.37,
+            "difference": 9.55,
+            "percent_change": 35.6,
             "direction": "rastúci"
           },
           "PM10": {
             "first_half_average": 28.58,
-            "second_half_average": 40.36,
-            "difference": 11.77,
-            "percent_change": 41.2,
+            "second_half_average": 40.17,
+            "difference": 11.58,
+            "percent_change": 40.5,
             "direction": "rastúci"
           },
           "Vlhkosť": {
             "first_half_average": 58.97,
-            "second_half_average": 58.5,
-            "difference": -0.47,
+            "second_half_average": 58.51,
+            "difference": -0.46,
             "percent_change": -0.8,
             "direction": "stabilný"
           }
@@ -207,7 +207,7 @@
       "latest": {
         "measurement_time_utc": "2026-12-26T02:54:34.000Z",
         "measurement_time_local": "26.12.2026 03:54:34",
-        "age_minutes": 7,
+        "age_minutes": 12,
         "fresh": true,
         "values": {
           "Teplota (°C)": 2,
@@ -223,7 +223,7 @@
       },
       "overnight": {
         "period_start": "25.12.2026 18:00:00",
-        "period_end": "26.12.2026 04:01:35",
+        "period_end": "26.12.2026 04:06:34",
         "record_count": 115,
         "stats": {
           "Teplota (°C)": {
@@ -339,7 +339,7 @@
         "source_name": "Meteostanica Lučanská – zrážky",
         "measurement_time_utc": "2026-12-26T02:39:54.000Z",
         "measurement_time_local": "26.12.2026 03:39:54",
-        "age_minutes": 22,
+        "age_minutes": 27,
         "fresh": true
       }
     },
@@ -365,7 +365,7 @@
       "latest": {
         "measurement_time_utc": "2026-12-26T02:39:54.000Z",
         "measurement_time_local": "26.12.2026 03:39:54",
-        "age_minutes": 22,
+        "age_minutes": 27,
         "fresh": true,
         "values": {
           "Teplota (°C)": 1.9,
@@ -381,7 +381,7 @@
       },
       "overnight": {
         "period_start": "25.12.2026 18:00:00",
-        "period_end": "26.12.2026 04:01:35",
+        "period_end": "26.12.2026 04:06:34",
         "record_count": 112,
         "stats": {
           "Teplota (°C)": {
