@@ -194,23 +194,23 @@ source=source.replace(/<details>\s*<summary>([\s\S]*?)<\/summary>/gi,(_,title)=>
 source=source.replace(/<\/details>/gi,'\n');
 // Kanonicky publikačný e-mail je čistý text. Normalizujeme jeho prirodzené
 // nadpisy na internú štruktúru rendereru; odosielaný text ani Apps Script nemeníme.
-const rawLines=source.split('\\n').map(x=>x.trim());
+const rawLines=source.split('\n').map(x=>x.trim());
 let inSources=false, titleSeen=false;
 const normalized=rawLines.map((line)=>{
   if(!line)return '';
-  if(!titleSeen && /^Ranný prehľad(?:\\s*[–-]|$)/i.test(line)){titleSeen=true;return '# '+line;}
-  const section=line.match(/^(\\d+)[.)]\\s+(.+)$/);
+  if(!titleSeen && /^Ranný prehľad(?:\s*[–-]|$)/i.test(line)){titleSeen=true;return '# '+line;}
+  const section=line.match(/^(\d+)[.)]\s+(.+)$/);
   if(section){
-    inSources=/^5\\s*[.)]\\s*zdroje/i.test(line);
+    inSources=/^5\s*[.)]\s*zdroje/i.test(line);
     return '## '+section[2];
   }
-  if(/^#{1,2}\\s+/.test(line)){
-    inSources=/^#{1,2}\\s+5[.)]?\\s*zdroje/i.test(line)||/^#{1,2}\\s+zdroje/i.test(line);
+  if(/^#{1,2}\s+/.test(line)){
+    inSources=/^#{1,2}\s+5[.)]?\s*zdroje/i.test(line)||/^#{1,2}\s+zdroje/i.test(line);
     return line;
   }
-  const sub=/^(?:Senzor doma(?:\\s*[–-].*)?|Senzor na hlavnej ceste(?:\\s*[–-].*)?|Meteostanica(?:\\s*[–-].*)?|Nočné údaje meteostanice:?|Obec Lietavská Lúčka|eSMAO|ŽSK)$/i.test(line);
+  const sub=/^(?:Senzor doma(?:\s*[–-].*)?|Senzor na hlavnej ceste(?:\s*[–-].*)?|Meteostanica(?:\s*[–-].*)?|Nočné údaje meteostanice:?|Obec Lietavská Lúčka|eSMAO|ŽSK)$/i.test(line);
   if(sub){return '### '+line.replace(/:$/,'');}
-  if(inSources && !/^[-*•]\\s+/.test(line))return '- '+line;
+  if(inSources && !/^[-*•]\s+/.test(line))return '- '+line;
   return line;
 });
 let L=normalized,k=-1;
