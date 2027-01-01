@@ -157,7 +157,7 @@ async function load(){
 try{
 const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
 const d=await r.json();$('updated').textContent='Dáta aktualizované: '+(d.generated_at_local||'čas nie je uvedený');
-const s=d.sources||{};$('cards').innerHTML=sensorCard(s.air_quality)+sensorCard(s.air_quality1)+weatherCard(s.weather_station,s.precipitation_station)+ventilation(s.air_quality);
+const s=d.sources||{};$('cards').innerHTML=sensorCard(s.air_quality)+sensorCard(s.air_quality1)+weatherCard(s.weather_station,s.precipitation_station);
 if(d.warnings?.length)$('cards').insertAdjacentHTML('beforeend','<article class="card wide note"><h3>⚠️ Upozornenia k dátam</h3><ul>'+d.warnings.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></article>');
 }catch(e){$('updated').textContent='Údaje sa nepodarilo načítať';$('cards').innerHTML='<div class="notice wide">Momentálne sa nepodarilo načítať aktuálne údaje zo zdroja. Skús obnoviť stránku neskôr.</div>';}
 }
@@ -192,7 +192,28 @@ let source=String(txt).replace(/\r/g,'');
 /* E-mailové <details> bloky prevedieme na samostatné sekcie; nikdy ich nevypisujeme ako text. */
 source=source.replace(/<details>\s*<summary>([\s\S]*?)<\/summary>/gi,(_,title)=>'\n## '+title.trim()+'\n');
 source=source.replace(/<\/details>/gi,'\n');
-let L=source.split('\n').map(x=>x.trim()),k=-1;
+// Kanonicky publikačný e-mail je čistý text. Normalizujeme jeho prirodzené
+// nadpisy na internú štruktúru rendereru; odosielaný text ani Apps Script nemeníme.
+const rawLines=source.split('\\n').map(x=>x.trim());
+let inSources=false, titleSeen=false;
+const normalized=rawLines.map((line)=>{
+  if(!line)return '';
+  if(!titleSeen && /^Ranný prehľad(?:\\s*[–-]|$)/i.test(line)){titleSeen=true;return '# '+line;}
+  const section=line.match(/^(\\d+)[.)]\\s+(.+)$/);
+  if(section){
+    inSources=/^5\\s*[.)]\\s*zdroje/i.test(line);
+    return '## '+section[2];
+  }
+  if(/^#{1,2}\\s+/.test(line)){
+    inSources=/^#{1,2}\\s+5[.)]?\\s*zdroje/i.test(line)||/^#{1,2}\\s+zdroje/i.test(line);
+    return line;
+  }
+  const sub=/^(?:Senzor doma(?:\\s*[–-].*)?|Senzor na hlavnej ceste(?:\\s*[–-].*)?|Meteostanica(?:\\s*[–-].*)?|Nočné údaje meteostanice:?|Obec Lietavská Lúčka|eSMAO|ŽSK)$/i.test(line);
+  if(sub){return '### '+line.replace(/:$/,'');}
+  if(inSources && !/^[-*•]\\s+/.test(line))return '- '+line;
+  return line;
+});
+let L=normalized,k=-1;
 L.forEach((s,i)=>{if(/^-{3,}$/.test(s))k=i;});if(k>-1&&L.length-k<8)L=L.slice(0,k);
 let reportTitle='',lead=[],secs=[],cur=null,para=[],tbl=[],list=false,sub=false,grid=false,sourceSub=false;
 const add=h=>{if(cur)cur.h+=h;};
