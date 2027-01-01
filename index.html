@@ -248,6 +248,8 @@ fl();para.push(s);
 });
 fp();ft();fg();
 if(!secs.length)return '<div class="card report">'+esc(txt)+'</div>';
+const html='<div class="rep-head"><strong>'+esc(reportTitle||'Dnešný prehľad')+'</strong><span>'+lead.join('<br>')+'</span>'+(secs.length>1?'<button class="btn" id="tgl" type="button">Zbaliť všetko</button>':'')+'</div>'+
+secs.map(s=>'<details class="sec '+s.tone+'"'+(s.shut?'':' open')+'><summary><span class="ic">'+s.ic+'</span><h3>'+inl(s.t)+'</h3></summary><div class="body">'+s.h+'</div></details>').join('');
 return html;
 }
 function wireToggle(){const b=$('tgl');if(!b)return;b.onclick=()=>{const all=[...document.querySelectorAll('.sec')],open=all.some(d=>d.open);all.forEach(d=>d.open=!open);b.textContent=open?'Rozbaliť všetko':'Zbaliť všetko';};}
