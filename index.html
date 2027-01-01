@@ -75,18 +75,7 @@ code{background:#eef3f1;border-radius:5px;padding:1px 5px;font-size:.88em}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-.metric-chart{margin:10px 0 3px;padding:10px 11px;background:#fff;border:1px solid var(--line);border-radius:10px}
-.metric-chart h5{margin:0 0 8px;font-size:.82rem;color:var(--muted)}
-.range-line{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:8px;margin:7px 0;font-size:.82rem}
-.range-track{height:9px;background:#e8efec;border-radius:99px;position:relative;overflow:hidden}
-.range-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#9bcdb7,#147d54)}
-.range-line strong{font-variant-numeric:tabular-nums;font-size:.8rem}
-.weather-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-top:10px}
-.weather-stat{padding:9px;background:#fff;border:1px solid var(--line);border-radius:10px}
-.weather-stat span{display:block;color:var(--muted);font-size:.76rem}
-.weather-stat b{display:block;font-size:1.05rem;font-variant-numeric:tabular-nums}
-.weather-stat small{color:var(--muted);font-size:.75rem}
-\n/* Zdroje: samostatné rozbaľovacie skupiny v rámci vlastnej sekcie */
+/* Zdroje: samostatné rozbaľovacie skupiny v rámci vlastnej sekcie */
 .source-group{display:block;margin:0 0 9px;padding:0;box-shadow:none;background:#f6faf8}
 .source-group>summary{padding:9px 11px;gap:8px;list-style:none}
 .source-group>summary::-webkit-details-marker{display:none}
@@ -259,22 +248,6 @@ fl();para.push(s);
 });
 fp();ft();fg();
 if(!secs.length)return '<div class="card report">'+esc(txt)+'</div>';
-const num=(re)=>{const m=source.match(re);return m?Number(m[1].replace(',','.')):NaN;};
-const sensorViz=(name,avg,min,max)=>'<div class="metric-chart"><h5>Nočný rozsah PM2.5 · µg/m³</h5><div class="range-line"><span>Minimum – maximum</span><div class="range-track"><div class="range-fill" style="width:100%"></div></div><strong>'+fmt(min,2)+' – '+fmt(max,2)+'</strong></div><div class="range-line"><span>Priemer</span><div class="range-track"><div class="range-fill" style="width:'+(max>0?Math.max(0,Math.min(100,avg/max*100)):0)+'%"></div></div><strong>'+fmt(avg,2)+'</strong></div></div>';
-const homeAvg=num(/Senzor doma[\s\S]*?Nočný priemer:\s*([\d,]+)/i),homeMin=num(/Senzor doma[\s\S]*?minimum\s*([\d,]+)/i),homeMax=num(/Senzor doma[\s\S]*?maximum\s*([\d,]+)/i);
-const roadAvg=num(/Senzor na hlavnej ceste[\s\S]*?Nočný priemer:\s*([\d,]+)/i),roadMin=num(/Senzor na hlavnej ceste[\s\S]*?minimum\s*([\d,]+)/i),roadMax=num(/Senzor na hlavnej ceste[\s\S]*?maximum\s*([\d,]+)/i);
-const meteo=[['Teplota',/Teplota:\s*priemer\s*([\d,]+)\s*°C,\s*minimum\s*([\d,]+)\s*°C,\s*maximum\s*([\d,]+)/i,'°C'],['Rýchlosť vetra',/Rýchlosť vetra:\s*priemer\s*([\d,]+)\s*km\/h,\s*minimum\s*([\d,]+)\s*km\/h,\s*maximum\s*([\d,]+)/i,'km/h'],['Náraz vetra',/Náraz vetra:\s*priemer\s*([\d,]+)\s*km\/h,\s*maximum\s*([\d,]+)/i,'km/h'],['Intenzita zrážok',/Intenzita zrážok:\s*priemer\s*([\d,]+)\s*mm\/h,\s*maximum\s*([\d,]+)/i,'mm/h']];
-let weatherViz='<div class="metric-chart"><h5>Nočné štatistiky meteostanice</h5><div class="weather-bars">';
-meteo.forEach(([label,re,unit])=>{const m=source.match(re);if(m){weatherViz+='<div class="weather-stat"><span>'+label+'</span><b>'+m[1]+' '+unit+'</b><small>Priemer'+(m[3]?' · min. '+m[2]+' · max. '+m[3]:' · max. '+m[2])+'</small></div>';}});
-const total=num(/Nočný nárast úhrnu zrážok[^:]*:\s*([\d,]+)\s*mm/i);
-if(Number.isFinite(total))weatherViz+='<div class="weather-stat"><span>Nočný úhrn zrážok</span><b>'+fmt(total,2)+' mm</b><small>Stanica Lučanská</small></div>';
-weatherViz+='</div></div>';
-let html='<div class="rep-head"><strong>'+esc(reportTitle||'Dnešný prehľad')+'</strong><span>'+lead.join('<br>')+'</span>'+(secs.length>1?'<button class="btn" id="tgl" type="button">Zbaliť všetko</button>':'')+'</div>'+
-secs.map(s=>'<details class="sec '+s.tone+'"'+(s.shut?'':' open')+'><summary><span class="ic">'+s.ic+'</span><h3>'+inl(s.t)+'</h3></summary><div class="body">'+s.h+'</div></details>').join('');
-const addViz=(heading,viz)=>{const marker='<h4>'+heading+'</h4>';const at=html.indexOf(marker);if(at<0)return;const end=html.indexOf('</div>',at);if(end>=0)html=html.slice(0,end)+viz+html.slice(end);};
-addViz('Senzor doma – PM2.5',sensorViz('doma',homeAvg,homeMin,homeMax));
-addViz('Senzor na hlavnej ceste – PM2.5',sensorViz('cesta',roadAvg,roadMin,roadMax));
-addViz('Nočné údaje meteostanice',weatherViz);
 return html;
 }
 function wireToggle(){const b=$('tgl');if(!b)return;b.onclick=()=>{const all=[...document.querySelectorAll('.sec')],open=all.some(d=>d.open);all.forEach(d=>d.open=!open);b.textContent=open?'Rozbaliť všetko':'Zbaliť všetko';};}
