@@ -206,13 +206,15 @@ source=source.replace(/<\/details>/gi,'\n');
 // Kanonicky publikačný e-mail je čistý text. Normalizujeme jeho prirodzené
 // nadpisy na internú štruktúru rendereru; odosielaný text ani Apps Script nemeníme.
 const rawLines=source.split('\n').map(x=>x.trim());
-let inSources=false, titleSeen=false, inLatestWeather=false;
+let inSources=false, titleSeen=false, inLatestWeather=false, inSensor=false;
 const normalized=rawLines.map((line)=>{
   if(!line)return '';
-  if(/^Meteostanica\s*[–-]\s*posledné meranie/i.test(line)){inLatestWeather=true;return '';}
+  if(/^Meteostanica\s*[–-]\s*posledné meranie/i.test(line)){inLatestWeather=true;inSensor=false;return '';}
   if(inLatestWeather && /^Nočné údaje meteostanice:?$/i.test(line)){inLatestWeather=false;}
   else if(inLatestWeather)return '';
-  if(/^[-*•]\s*Aktuálne:/i.test(line) && /Senzor doma|Senzor na hlavnej ceste/i.test(rawLines[Math.max(0,rawLines.indexOf(line)-1)]||''))return '';
+  if(/^Senzor (?:doma|na hlavnej ceste)\s*[–-]/i.test(line)){inSensor=true;return '### '+line;}
+  if(/^(?:Nočné údaje meteostanice|Obec Lietavská Lúčka|eSMAO|ŽSK)$/i.test(line))inSensor=false;
+  if(inSensor && /^[-*•]\s*Aktuálne:/i.test(line))return '';
   if(!titleSeen && /^Ranný prehľad(?:\s*[–-]|$)/i.test(line)){titleSeen=true;return '# '+line;}
   const section=line.match(/^(\d+)[.)]\s+(.+)$/);
   if(section){
@@ -269,8 +271,7 @@ if(Number.isFinite(total))weatherViz+='<div class="weather-stat"><span>Nočný �
 weatherViz+='</div></div>';
 let html='<div class="rep-head"><strong>'+esc(reportTitle||'Dnešný prehľad')+'</strong><span>'+lead.join('<br>')+'</span>'+(secs.length>1?'<button class="btn" id="tgl" type="button">Zbaliť všetko</button>':'')+'</div>'+
 secs.map(s=>'<details class="sec '+s.tone+'"'+(s.shut?'':' open')+'><summary><span class="ic">'+s.ic+'</span><h3>'+inl(s.t)+'</h3></summary><div class="body">'+s.h+'</div></details>').join('');
-const addViz=(heading,viz)=>{const safe=heading.replace(/[.*+?^${}()|[\]\\]/g,'\\return '<div class="rep-head"><strong>'+esc(reportTitle||'Dnešný prehľad')+'</strong><span>'+lead.join('<br>')+'</span>'+(secs.length>1?'<button class="btn" id="tgl" type="button">Zbaliť všetko</button>':'')+'</div>'+
-secs.map(s=>'<details class="sec '+s.tone+'"'+(s.shut?'':' open')+'><summary><span class="ic">'+s.ic+'</span><h3>'+inl(s.t)+'</h3></summary><div class="body">'+s.h+'</div></details>').join('');');const re=new RegExp('(<div class="subsec"><h4>'+safe+'<\\/h4>[\\s\\S]*?<\\/div>)');html=html.replace(re,m=>m+viz);};
+const addViz=(heading,viz)=>{const marker='<h4>'+heading+'</h4>';const at=html.indexOf(marker);if(at<0)return;const end=html.indexOf('</div>',at);if(end>=0)html=html.slice(0,end)+viz+html.slice(end);};
 addViz('Senzor doma – PM2.5',sensorViz('doma',homeAvg,homeMin,homeMax));
 addViz('Senzor na hlavnej ceste – PM2.5',sensorViz('cesta',roadAvg,roadMin,roadMax));
 addViz('Nočné údaje meteostanice',weatherViz);
